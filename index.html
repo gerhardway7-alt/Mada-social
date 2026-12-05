@@ -3,34 +3,178 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MadaSocial Media</title>
+  <title>MadaSocial Pro</title>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { background: #f0f2f5; margin: 0; padding: 0; color: #1c1e21; }
-    header { background: #1877f2; color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 20px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
-    .nav-icons { display: flex; gap: 15px; align-items: center; }
-    .icon-btn { background: none; border: none; color: white; cursor: pointer; display: flex; align-items: center; padding: 6px; border-radius: 50%; }
-    .icon-btn:hover { background: rgba(255,255,255,0.15); }
-    .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
-    .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 15px; }
-    input, textarea, select { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
-    button.btn-primary { background: #1877f2; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; display: flex; justify-content: center; align-items: center; gap: 6px; }
-    button.btn-secondary { background: #e4e6eb; color: #050505; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; }
-    .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .user-badge { display: inline-flex; align-items: center; gap: 5px; font-weight: bold; }
-    .verified-icon { color: #1877f2; width: 16px; height: 16px; }
+    :root {
+      --primary-color: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    
+    body { 
+      background: var(--bg-color); 
+      margin: 0; 
+      padding: 0; 
+      color: var(--text-main); 
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header { 
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      position: sticky; 
+      top: 0; 
+      z-index: 100; 
+    }
+
+    .logo { 
+      font-size: 20px; 
+      font-weight: 800; 
+      color: var(--primary-color);
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+    }
+
+    .nav-icons { display: flex; gap: 10px; align-items: center; }
+    
+    .icon-btn { 
+      background: #f1f5f9; 
+      border: none; 
+      color: var(--text-main); 
+      cursor: pointer; 
+      display: flex; 
+      align-items: center; 
+      justify-content: width;
+      padding: 8px; 
+      border-radius: 12px; 
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { background: var(--primary-color); color: white; transform: translateY(-1px); }
+
+    .container { max-width: 580px; margin: 25px auto; padding: 0 15px; }
+
+    .card { 
+      background: var(--card-bg); 
+      padding: 20px; 
+      border-radius: 16px; 
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05); 
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px; 
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    h3 { margin-top: 0; font-weight: 700; color: var(--text-main); }
+
+    input, textarea, select { 
+      width: 100%; 
+      padding: 12px 16px; 
+      margin: 10px 0; 
+      border: 1.5px solid var(--border-color); 
+      border-radius: 12px; 
+      font-size: 14px; 
+      background: #f8fafc;
+      transition: all 0.2s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary-color);
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    button.btn-primary { 
+      background: var(--primary-color); 
+      color: white; 
+      border: none; 
+      padding: 12px 20px; 
+      border-radius: 12px; 
+      cursor: pointer; 
+      font-weight: 600; 
+      width: 100%; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      gap: 8px; 
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    button.btn-primary:hover { background: var(--primary-hover); }
+    button.btn-primary:active { transform: scale(0.98); }
+
+    button.btn-secondary { 
+      background: #f1f5f9; 
+      color: var(--text-main); 
+      border: none; 
+      padding: 8px 14px; 
+      border-radius: 10px; 
+      cursor: pointer; 
+      font-weight: 600; 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 6px; 
+      font-size: 13px; 
+      transition: background 0.2s ease;
+    }
+    button.btn-secondary:hover { background: #e2e8f0; }
+
+    .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .user-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; }
+    .verified-icon { color: var(--primary-color); width: 18px; height: 18px; }
     .hidden { display: none !important; }
-    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 200; }
-    .modal-content { background: white; padding: 20px; border-radius: 8px; width: 90%; max-width: 450px; max-height: 80vh; overflow-y: auto; }
-    .admin-user-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
-    .msg-item { padding: 10px; border-bottom: 1px solid #eee; }
+
+    /* Modal Pro */
+    .modal { 
+      position: fixed; 
+      top: 0; left: 0; width: 100%; height: 100%; 
+      background: rgba(15, 23, 42, 0.6); 
+      backdrop-filter: blur(4px);
+      display: flex; justify-content: center; align-items: center; 
+      z-index: 200; 
+    }
+    .modal-content { 
+      background: white; 
+      padding: 24px; 
+      border-radius: 20px; 
+      width: 90%; 
+      max-width: 480px; 
+      max-height: 85vh; 
+      overflow-y: auto; 
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      animation: modalScale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalScale {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .admin-user-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+    .msg-item { padding: 12px; background: #f8fafc; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border-color); }
   </style>
 </head>
 <body>
 
+  <!-- HEADER PRO -->
   <header>
     <div class="logo">
       <i data-lucide="globe"></i> <span>MadaSocial</span>
@@ -44,22 +188,22 @@
   </header>
 
   <div class="container">
-    <!-- AUTH -->
+    <!-- AUTH SECTION -->
     <div id="authSection" class="card">
-      <h3 id="authTitle">Hiditra (Se connecter)</h3>
-      <input type="text" id="fullNameInput" class="hidden" placeholder="Anarana feno">
+      <h3 id="authTitle">Hiditra ao amin'ny MadaSocial</h3>
+      <input type="text" id="fullNameInput" class="hidden" placeholder="Anarana feno (ohatra: Rakoto Jean)">
       <input type="email" id="emailInput" placeholder="Adiresy mailaka (Email)">
-      <input type="password" id="passwordInput" placeholder="Tenimiafina (farafahakeliny tarehintsoratra 6)">
+      <input type="password" id="passwordInput" placeholder="Tenimiafina (farafahakeliny 6)">
       <button class="btn-primary" id="authSubmitBtn" onclick="handleAuth()">Hiditra</button>
-      <p style="text-align: center; margin-top: 12px; font-size: 14px;">
-        <a href="#" onclick="toggleAuthMode()" id="toggleAuthLink" style="color: #1877f2; text-decoration: none;">Mbola tsy manana kaonty? Hisoratra anarana</a>
+      <p style="text-align: center; margin-top: 16px; font-size: 14px;">
+        <a href="#" onclick="toggleAuthMode()" id="toggleAuthLink" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Mbola tsy manana kaonty? Hisoratra anarana</a>
       </p>
     </div>
 
-    <!-- FEED -->
+    <!-- FEED SECTION -->
     <div id="feedSection" class="hidden">
       <div class="card">
-        <textarea id="postContent" rows="3" placeholder="Inona no vaovao tianao hozaraina?"></textarea>
+        <textarea id="postContent" rows="3" placeholder="Inona no vaovao tianao hozaraina androany?"></textarea>
         <button class="btn-primary" onclick="createPost()">
           <i data-lucide="send"></i> Hamoaka (Publier)
         </button>
@@ -67,13 +211,15 @@
       <div id="postsList"></div>
     </div>
 
-    <!-- MESSAGES -->
+    <!-- MESSAGES SECTION -->
     <div id="messagesSection" class="hidden">
       <div class="card">
-        <h3><i data-lucide="mail"></i> Handefa hafatra miafina</h3>
+        <h3 style="display:flex; align-items:center; gap:8px;"><i data-lucide="mail"></i> Hafatra miafina</h3>
         <select id="recipientSelect"></select>
         <textarea id="messageContent" rows="2" placeholder="Soraty eto ny hafatrao..."></textarea>
-        <button class="btn-primary" onclick="sendMessage()">Alefa ny hafatra</button>
+        <button class="btn-primary" onclick="sendMessage()">
+          <i data-lucide="send"></i> Alefa ny hafatra
+        </button>
       </div>
       <div class="card">
         <h3>Ireo hafatra nifanakalozana</h3>
@@ -85,8 +231,8 @@
   <!-- ADMIN MODAL -->
   <div id="adminModal" class="modal hidden">
     <div class="modal-content">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;"><i data-lucide="shield-check"></i> Espace Admin</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h3 style="margin:0; display:flex; align-items:center; gap:8px;"><i data-lucide="shield-check"></i> Espace Admin</h3>
         <button class="btn-secondary" onclick="closeAdmin()"><i data-lucide="x"></i></button>
       </div>
       <input type="text" id="adminSearch" placeholder="Hitady anarana na mailaka..." onkeyup="filterAdminUsers()">
@@ -94,7 +240,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT -->
+  <!-- FIREBASE LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -118,244 +264,4 @@
     let isSignUp = false;
     let allUsers = [];
 
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        currentUser = user;
-        document.getElementById('authSection').classList.add('hidden');
-        document.getElementById('logoutBtn').classList.remove('hidden');
-        await loadUsers();
-        showTab('feed');
-      } else {
-        currentUser = null;
-        document.getElementById('authSection').classList.remove('hidden');
-        document.getElementById('feedSection').classList.add('hidden');
-        document.getElementById('messagesSection').classList.add('hidden');
-        document.getElementById('logoutBtn').classList.add('hidden');
-      }
-      lucide.createIcons();
-    });
-
-    window.toggleAuthMode = function() {
-      isSignUp = !isSignUp;
-      document.getElementById('authTitle').innerText = isSignUp ? "Hisoratra anarana (S'inscrire)" : "Hiditra (Se connecter)";
-      document.getElementById('authSubmitBtn').innerText = isSignUp ? "Hisoratra anarana" : "Hiditra";
-      document.getElementById('fullNameInput').classList.toggle('hidden', !isSignUp);
-      document.getElementById('toggleAuthLink').innerText = isSignUp ? "Efa manana kaonty? Hiditra" : "Mbola tsy manana kaonty? Hisoratra anarana";
-    };
-
-    window.handleAuth = async function() {
-      const email = document.getElementById('emailInput').value.trim();
-      const password = document.getElementById('passwordInput').value;
-      const fullName = document.getElementById('fullNameInput').value.trim();
-
-      if (!email || !password) return alert("Fenoy ny mailaka sy ny tenimiafina.");
-
-      try {
-        if (isSignUp) {
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await addDoc(collection(db, "users"), {
-            uid: cred.user.uid,
-            fullName: fullName || email.split('@')[0],
-            email: email,
-            isVerified: false
-          });
-          alert("Tafiditra soa aman-tsara ny kaontinao!");
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
-      } catch (err) {
-        alert("Olana: " + err.message);
-      }
-    };
-
-    window.logout = async function() {
-      await signOut(auth);
-    };
-
-    window.showTab = function(tab) {
-      if (!currentUser) return;
-      document.getElementById('feedSection').classList.toggle('hidden', tab !== 'feed');
-      document.getElementById('messagesSection').classList.toggle('hidden', tab !== 'messages');
-      if (tab === 'feed') loadPosts();
-      if (tab === 'messages') loadMessages();
-    };
-
-    async function loadUsers() {
-      try {
-        const snap = await getDocs(collection(db, "users"));
-        allUsers = [];
-        snap.forEach(d => allUsers.push({ docId: d.id, ...d.data() }));
-
-        const select = document.getElementById('recipientSelect');
-        if (select) {
-          select.innerHTML = allUsers
-            .filter(u => u.uid !== currentUser.uid)
-            .map(u => `<option value="${u.uid}">${u.fullName} (${u.email})</option>`)
-            .join('');
-        }
-      } catch (e) {
-        console.log("Loading users error:", e);
-      }
-    }
-
-    window.createPost = async function() {
-      const content = document.getElementById('postContent').value.trim();
-      if (!content) return;
-      await addDoc(collection(db, "posts"), {
-        uid: currentUser.uid,
-        content: content,
-        createdAt: serverTimestamp()
-      });
-      document.getElementById('postContent').value = '';
-      loadPosts();
-    };
-
-    async function loadPosts() {
-      await loadUsers();
-      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-      const postSnap = await getDocs(q);
-      const followSnap = await getDocs(collection(db, "followers"));
-
-      const myFollows = [];
-      followSnap.forEach(d => {
-        const data = d.data();
-        if (data.followerId === currentUser.uid) {
-          myFollows.push({ docId: d.id, followingId: data.followingId });
-        }
-      });
-
-      const container = document.getElementById('postsList');
-      let html = '';
-
-      postSnap.forEach(d => {
-        const post = d.data();
-        const author = allUsers.find(u => u.uid === post.uid) || { fullName: 'Mpikambana', isVerified: false };
-        const verifiedBadge = author.isVerified ? `<i data-lucide="badge-check" class="verified-icon"></i>` : '';
-        
-        const followRecord = myFollows.find(f => f.followingId === post.uid);
-        let followBtn = '';
-        if (post.uid !== currentUser.uid) {
-          if (followRecord) {
-            followBtn = `<button class="btn-secondary" onclick="toggleFollow('${post.uid}', '${followRecord.docId}')"><i data-lucide="user-check"></i> Manaraka</button>`;
-          } else {
-            followBtn = `<button class="btn-secondary" onclick="toggleFollow('${post.uid}', '')"><i data-lucide="user-plus"></i> Hanaraka</button>`;
-          }
-        }
-
-        html += `
-          <div class="card">
-            <div class="post-header">
-              <div class="user-badge">${author.fullName} ${verifiedBadge}</div>
-              ${followBtn}
-            </div>
-            <p style="margin:0; line-height:1.4;">${post.content}</p>
-          </div>
-        `;
-      });
-
-      container.innerHTML = html || '<p style="text-align:center; color:#65676b;">Mbola tsy misy publication.</p>';
-      lucide.createIcons();
-    }
-
-    window.toggleFollow = async function(targetUid, followDocId) {
-      if (followDocId) {
-        await deleteDoc(doc(db, "followers", followDocId));
-      } else {
-        await addDoc(collection(db, "followers"), {
-          followerId: currentUser.uid,
-          followingId: targetUid
-        });
-      }
-      loadPosts();
-    };
-
-    window.sendMessage = async function() {
-      const receiverId = document.getElementById('recipientSelect').value;
-      const content = document.getElementById('messageContent').value.trim();
-      if (!receiverId || !content) return alert("Safidio ny olona handefasana hafatra.");
-
-      await addDoc(collection(db, "messages"), {
-        senderId: currentUser.uid,
-        receiverId: receiverId,
-        content: content,
-        createdAt: serverTimestamp()
-      });
-      document.getElementById('messageContent').value = '';
-      loadMessages();
-    };
-
-    async function loadMessages() {
-      await loadUsers();
-      const q = query(collection(db, "messages"), orderBy("createdAt", "desc"));
-      const msgSnap = await getDocs(q);
-      const container = document.getElementById('messagesList');
-      let html = '';
-
-      msgSnap.forEach(d => {
-        const m = d.data();
-        if (m.senderId === currentUser.uid || m.receiverId === currentUser.uid) {
-          const sender = allUsers.find(u => u.uid === m.senderId)?.fullName || 'Olona';
-          const receiver = allUsers.find(u => u.uid === m.receiverId)?.fullName || 'Olona';
-          html += `
-            <div class="msg-item">
-              <div style="font-size:12px; color:#65676b;">Avy amin'i <strong>${sender}</strong> ho an'i <strong>${receiver}</strong></div>
-              <div style="margin-top:4px;">${m.content}</div>
-            </div>
-          `;
-        }
-      });
-
-      container.innerHTML = html || '<p style="color:#65676b;">Tsy mbola misy hafatra.</p>';
-    }
-
-    window.openAdminPrompt = async function() {
-      const code = prompt("Ampidiro ny kaody Admin:");
-      if (code === "gerardmada") {
-        await loadUsers();
-        document.getElementById('adminModal').classList.remove('hidden');
-        renderAdminUsers(allUsers);
-      } else if (code !== null) {
-        alert("Diso ny kaody!");
-      }
-    };
-
-    window.closeAdmin = function() {
-      document.getElementById('adminModal').classList.add('hidden');
-      if (currentUser) loadPosts();
-    };
-
-    function renderAdminUsers(users) {
-      const list = document.getElementById('adminUsersList');
-      list.innerHTML = users.map(u => `
-        <div class="admin-user-row">
-          <div>
-            <div style="font-weight:bold;">${u.fullName}</div>
-            <div style="font-size:12px; color:#65676b;">${u.email}</div>
-          </div>
-          <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
-            <input type="checkbox" style="width:auto;" ${u.isVerified ? 'checked' : ''} onchange="toggleVerified('${u.docId}', this.checked)">
-            Verified
-          </label>
-        </div>
-      `).join('');
-    }
-
-    window.filterAdminUsers = function() {
-      const q = document.getElementById('adminSearch').value.toLowerCase();
-      const filtered = allUsers.filter(u => 
-        (u.fullName && u.fullName.toLowerCase().includes(q)) || 
-        (u.email && u.email.toLowerCase().includes(q))
-      );
-      renderAdminUsers(filtered);
-    };
-
-    window.toggleVerified = async function(docId, status) {
-      await updateDoc(doc(db, "users", docId), { isVerified: status });
-      const u = allUsers.find(user => user.docId === docId);
-      if (u) u.isVerified = status;
-    };
-
-    lucide.createIcons();
-  </script>
-</body>
-</html>
+    onAuthStateChanged(auth,
